@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEOR AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d16;color:#f1f5f9;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+ padding:20px;border-bottom:1px solid #263044;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:20px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#61a5fa}
+.status{font-size:12px;color:#42d99b}
+main{max-width:850px;margin:auto;padding:25px 18px}
+.welcome{text-align:center;margin:65px 0 35px}
+.welcome h1{font-size:30px;margin-bottom:12px}
+.welcome p{color:#94a3b8;line-height:1.6}
+.tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.tool{
+ background:#141c2b;border:1px solid #29364d;
+ padding:10px 15px;border-radius:20px;
+ color:#b9c8dc;font-size:13px
+}
+#chat{
+ min-height:180px;max-height:48vh;overflow-y:auto;
+ padding:15px 0;
+}
+.message{
+ padding:13px 16px;border-radius:14px;
+ margin:12px 0;line-height:1.6;white-space:pre-wrap;
+}
+.user{background:#19365d;margin-left:35px}
+.ai{background:#151d2c;margin-right:20px}
+.input-area{
+ background:#151d2c;border:1px solid #34435c;
+ border-radius:17px;padding:12px;
+}
+textarea{
+ width:100%;background:transparent;border:0;
+ outline:none;color:white;font-size:16px;
+ resize:none;min-height:65px;font-family:inherit;
+}
+.bottom{display:flex;justify-content:space-between;align-items:center}
+.bottom small{color:#8290a5}
+button{
+ background:#3478dc;color:white;border:0;
+ padding:11px 20px;border-radius:10px;
+ font-size:14px;font-weight:bold;cursor:pointer
+}
+button:hover{background:#5596f0}
+footer{text-align:center;color:#64748b;font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MEOR <span>AI</span> STUDIO</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h1>Welcome to MEOR AI</h1>
+  <p>Your personal AI workspace.<br>
+  Think. Create. Learn. Build.</p>
+ </section>
+
+ <div class="tools">
+  <div class="tool">✦ AI Chat</div>
+  <div class="tool">⌘ Knowledge</div>
+  <div class="tool">⚡ AI Tools</div>
+  <div class="tool">◇ Automation</div>
+ </div>
+
+ <div id="chat">
+  <div class="message ai">
+   Hello! Welcome to MEOR AI STUDIO.
+   
+   This is your personal AI workspace. What would you like to explore today?
+  </div>
+ </div>
+
+ <div class="input-area">
+  <textarea id="prompt" placeholder="Ask MEOR AI anything..."></textarea>
+  <div class="bottom">
+   <small>MEOR AI • Prototype v1.0</small>
+   <button onclick="sendMessage()">Send ↑</button>
+  </div>
+ </div>
+</main>
+
+<footer>
+ MEOR AI STUDIO © 2026<br>
+ Building a personal AI ecosystem.
+</footer>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("prompt");
+ const chat=document.getElementById("chat");
+ const question=input.value.trim();
+ if(!question)return;
+
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=question;
+ chat.appendChild(user);
+
+ const reply=document.createElement("div");
+ reply.className="message ai";
+ reply.textContent="Your message has been received! The AI engine has not been connected yet. This is the first prototype of MEOR AI STUDIO.";
+ chat.appendChild(reply);
+
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
